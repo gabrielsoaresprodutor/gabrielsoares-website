@@ -37,6 +37,12 @@ const contactText: Record<
     namePlaceholder: string;
     email: string;
     emailPlaceholder: string;
+    userInstagram: string;
+    userInstagramPlaceholder: string;
+    artistInstagram: string;
+    artistInstagramPlaceholder: string;
+    location: string;
+    locationPlaceholder: string;
     whatsapp: string;
     whatsappPlaceholder: string;
     projectType: string;
@@ -68,6 +74,12 @@ const contactText: Record<
     namePlaceholder: "Your name",
     email: "Email",
     emailPlaceholder: "your@email.com",
+    userInstagram: "Your Instagram",
+    userInstagramPlaceholder: "@yourinstagram",
+    artistInstagram: "Artist / project Instagram",
+    artistInstagramPlaceholder: "@artistorproject",
+    location: "City / State",
+    locationPlaceholder: "e.g. Nashville, TN",
     whatsapp: "WhatsApp",
     whatsappPlaceholder: "Optional",
     projectType: "Project type",
@@ -102,6 +114,12 @@ const contactText: Record<
     namePlaceholder: "Seu nome",
     email: "E-mail",
     emailPlaceholder: "seu@email.com",
+    userInstagram: "Seu Instagram",
+    userInstagramPlaceholder: "@seuinstagram",
+    artistInstagram: "Instagram do artista / projeto",
+    artistInstagramPlaceholder: "@artistaouprojeto",
+    location: "Cidade / Estado",
+    locationPlaceholder: "Ex.: São Paulo, SP",
     whatsapp: "WhatsApp",
     whatsappPlaceholder: "Opcional",
     projectType: "Tipo de projeto",
@@ -137,6 +155,12 @@ const contactText: Record<
     namePlaceholder: "Tu nombre",
     email: "E-mail",
     emailPlaceholder: "tu@email.com",
+    userInstagram: "Tu Instagram",
+    userInstagramPlaceholder: "@tuinstagram",
+    artistInstagram: "Instagram del artista / proyecto",
+    artistInstagramPlaceholder: "@artistaoproyecto",
+    location: "Ciudad / Estado",
+    locationPlaceholder: "Ej.: Miami, FL",
     whatsapp: "WhatsApp",
     whatsappPlaceholder: "Opcional",
     projectType: "Tipo de proyecto",
@@ -229,6 +253,49 @@ const t = contactText[currentLanguage];
           <div class="form-row">
 
             <div class="form-field">
+              <label for="user-instagram">{t.userInstagram}</label>
+
+              <input
+                id="user-instagram"
+                type="text"
+                name="user_instagram"
+                placeholder={t.userInstagramPlaceholder}
+                autocomplete="url"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="artist-instagram">{t.artistInstagram}</label>
+
+              <input
+                id="artist-instagram"
+                type="text"
+                name="artist_instagram"
+                placeholder={t.artistInstagramPlaceholder}
+                autocomplete="url"
+                required
+              />
+            </div>
+
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-field">
+              <label for="location">{t.location}</label>
+
+              <input
+                id="location"
+                type="text"
+                name="city_state"
+                placeholder={t.locationPlaceholder}
+                autocomplete="address-level2"
+                required
+              />
+            </div>
+
+            <div class="form-field">
               <label for="whatsapp">{t.whatsapp}</label>
 
               <input
@@ -239,6 +306,10 @@ const t = contactText[currentLanguage];
                 autocomplete="tel"
               />
             </div>
+
+          </div>
+
+          <div class="form-row">
 
             <div class="form-field">
               <label for="project-type">{t.projectType}</label>
