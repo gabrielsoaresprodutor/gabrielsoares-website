@@ -4,9 +4,12 @@ interface Project {
   artist: string;
   title: string;
   highlight?: string;
-  preserveCover?: boolean;
+  wideCard?: boolean;
+  role?: string;
   image: {
     src: string;
+    width: number;
+    height: number;
   };
 }
 
@@ -35,13 +38,13 @@ const projectHref =
     : `/${currentLanguage}/work/${project.slug}`;
 ---
 
-<a class:list={["card", { "preserve-cover": project.preserveCover }]} href={projectHref}>
+<a class:list={["card", { "card-wide": project.wideCard }]} href={projectHref}>
 
   <img
     src={project.image.src}
     alt={`${project.artist} - ${project.title}`}
-    width="640"
-    height="640"
+    width={project.wideCard ? project.image.width : 640}
+    height={project.wideCard ? project.image.height : 640}
     loading={priority ? "eager" : "lazy"}
     fetchpriority={priority ? "high" : "auto"}
     decoding="async"
@@ -50,6 +53,8 @@ const projectHref =
   <div class="info">
     <p>{project.artist}</p>
     <h3>{project.title}</h3>
+
+    {project.wideCard && project.role && <div class="role">{project.role}</div>}
 
     {project.highlight && (
       <span class="badge">{project.highlight}</span>
@@ -83,8 +88,35 @@ const projectHref =
   background:#0b0b0b;
 }
 
-.card.preserve-cover img{
-  object-fit:contain;
+.card-wide{
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items:center;
+}
+
+.card-wide img{
+  aspect-ratio:auto;
+}
+
+.card-wide .info{
+  padding:clamp(24px, 4vw, 56px);
+}
+
+.card-wide h3{
+  font-size:clamp(2rem, 4vw, 3.5rem);
+}
+
+.role{
+  color:#bdbdbd;
+  line-height:1.6;
+  margin-bottom:14px;
+}
+
+@media(max-width:700px){
+  .card-wide{
+    grid-template-columns:minmax(0, 1fr);
+  }
 }
 
 .info{

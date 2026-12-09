@@ -68,7 +68,7 @@ export type Project = {
   spotify?: string;
   youtube?: string;
   image: ImageMetadata;
-  preserveCover?: boolean;
+  wideCard?: boolean;
   translations?: Partial<Record<"pt" | "es", Pick<Project, "role" | "highlight" | "description" | "credits">>>;
 };
 import sonharPequeno from "../assets/projects/sonhar-pequeno.png";
@@ -319,7 +319,7 @@ export const projects: Project[] = [
     credits: ["Vocal Arrangement", "Vocal Recording Direction", "Vocal Editing and Tuning", "Mixing", "Artistic Direction"],
     youtube: "https://www.youtube.com/watch?v=1AsazhGChhg",
     image: novoAdvirMedley,
-    preserveCover: true,
+    wideCard: true,
     translations: {
       pt: {
         role: "Arranjo vocal • Mixagem • Direção artística",
