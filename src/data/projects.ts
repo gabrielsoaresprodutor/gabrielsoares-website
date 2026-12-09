@@ -20,6 +20,7 @@ import descansarei from "../assets/projects/descansarei.png";
 
 import devoted from "../assets/projects/devoted.png";
 import arautos from "../assets/projects/arautos.png";
+import esteEOtempo from "../assets/projects/este-e-o-tempo.jpg";
 import gabroAovivo from "../assets/projects/gabro-aovivo.png";
 
 import dvdpedro from "../assets/projects/dvdpedro.png";
@@ -361,6 +362,32 @@ export const projects: Project[] = [
           youtube: "",
           image: arautos
         },
+  {
+    slug: "este-e-o-tempo",
+    collection: "featured",
+    artist: "Arautos do Rei",
+    title: "Este É O Tempo",
+    role: "Acoustic Guitar Recording",
+    highlight: "Nylon- and steel-string guitar",
+    description: "Gabriel Soares recorded nylon- and steel-string acoustic guitars for Este É O Tempo, an album by Arautos do Rei.",
+    credits: ["Nylon-string guitar recording", "Steel-string acoustic guitar recording"],
+    spotify: "https://open.spotify.com/album/30ZVVyomw85HMcdylvEsSb",
+    image: esteEOtempo,
+    translations: {
+      pt: {
+        role: "Gravação de violões",
+        highlight: "Violões de nylon e aço",
+        description: "Gabriel Soares gravou os violões de nylon e aço do álbum Este É O Tempo, dos Arautos do Rei.",
+        credits: ["Gravação de violão de nylon", "Gravação de violão de aço"],
+      },
+      es: {
+        role: "Grabación de guitarras acústicas",
+        highlight: "Guitarras de cuerdas de nailon y acero",
+        description: "Gabriel Soares grabó las guitarras acústicas de cuerdas de nailon y acero para Este É O Tempo, álbum de Arautos do Rei.",
+        credits: ["Grabación de guitarra de cuerdas de nailon", "Grabación de guitarra acústica de cuerdas de acero"],
+      },
+    },
+  },
   {
           slug: "gabro-aovivo",
           collection: "featured",
