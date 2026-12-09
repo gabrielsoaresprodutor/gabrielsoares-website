@@ -219,8 +219,9 @@ const getProjectHref = (slug: string): string => {
       {medley && <ProjectCard project={{ ...medley, ...medleyTranslation }} />}
 
       {featuredProjects.map((item) => {
-        const role = localizeProjectText(item.role);
-        const highlight = localizeProjectText(item.highlight);
+        const translation = currentLanguage === "en" ? undefined : item.translations?.[currentLanguage];
+        const role = translation?.role ?? localizeProjectText(item.role);
+        const highlight = translation?.highlight ?? localizeProjectText(item.highlight);
 
         return (
           <a class="card" href={getProjectHref(item.slug)}>
