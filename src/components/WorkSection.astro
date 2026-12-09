@@ -157,6 +157,7 @@ const localizeProjectText = (value?: string): string => {
 };
 
 const featuredProjectSlugs = [
+  "novo-advir-medley",
   "temporal",
   "temporal-aovivo",
   "recife15",
@@ -212,13 +213,14 @@ const getProjectHref = (slug: string): string => {
     <div class="grid">
 
       {featuredProjects.map((item) => {
-        const role = localizeProjectText(item.role);
-        const highlight = localizeProjectText(item.highlight);
+        const translation = currentLanguage === "en" ? undefined : item.translations?.[currentLanguage];
+        const role = translation?.role ?? localizeProjectText(item.role);
+        const highlight = translation?.highlight ?? localizeProjectText(item.highlight);
 
         return (
           <a class="card" href={getProjectHref(item.slug)}>
 
-            <div class="image-wrap">
+            <div class:list={["image-wrap", { "preserve-cover": item.preserveCover }]}>
               <img src={item.image.src} alt={`${item.artist} - ${item.title}`} />
             </div>
 
@@ -326,6 +328,10 @@ h2{
   aspect-ratio:1/1;
   object-fit:cover;
   transition:.5s;
+}
+
+.image-wrap.preserve-cover img{
+  object-fit:contain;
 }
 
 .card:hover img{
