@@ -1,3 +1,4 @@
+import novoAdvirMedley from "../assets/projects/novo-advir-medley.jpg";
 import temporal from "../assets/projects/temporal.jpg";
 import temporalAovivo from "../assets/projects/temporal-aovivo.jpg";
 import recife15 from "../assets/projects/recife15.png";
@@ -67,6 +68,8 @@ export type Project = {
   spotify?: string;
   youtube?: string;
   image: ImageMetadata;
+  preserveCover?: boolean;
+  translations?: Partial<Record<"pt" | "es", Pick<Project, "role" | "highlight" | "description" | "credits">>>;
 };
 import sonharPequeno from "../assets/projects/sonhar-pequeno.png";
 
@@ -305,6 +308,33 @@ export const projects: Project[] = [
           youtube: "",
           image: pedropaula2
         },
+  {
+    slug: "novo-advir-medley",
+    collection: "featured",
+    artist: "Novo Advir",
+    title: "Medley",
+    role: "Vocal Arrangement • Mixing • Artistic Direction",
+    highlight: "A Cappella Medley",
+    description: "Novo Advir pays tribute to six Adventist vocal groups, bringing their songs together in one a cappella arrangement. I wrote the vocal arrangement, directed the recording sessions and mixed the track. Alfredo Torres and I edited and tuned the vocals while preserving the group's performance. I conceived the video as a single continuous shot with costume changes, chose the wardrobe with Fernanda Reis and Alice Zukowski, and reviewed the takes on set with visual director Fernando Monteiro.",
+    credits: ["Vocal Arrangement", "Vocal Recording Direction", "Vocal Editing and Tuning", "Mixing", "Artistic Direction"],
+    youtube: "https://www.youtube.com/watch?v=1AsazhGChhg",
+    image: novoAdvirMedley,
+    preserveCover: true,
+    translations: {
+      pt: {
+        role: "Arranjo vocal • Mixagem • Direção artística",
+        highlight: "Medley a cappella",
+        description: "O Novo Advir homenageia seis grupos da música adventista, reunindo seus repertórios em um único arranjo a cappella. Criei o arranjo vocal, conduzi as sessões de gravação e assinei a mixagem. Na edição vocal, trabalhei com Alfredo Torres no refinamento e na afinação das vozes, preservando a interpretação do grupo. Para o clipe, concebi um plano-sequência em que as trocas de figurino acontecem dentro da própria cena. Defini os figurinos com Fernanda Reis e Alice Zukowski e acompanhei a gravação, aprovando os takes em parceria com Fernando Monteiro, que assinou a direção visual.",
+        credits: ["Arranjo vocal", "Direção de gravação vocal", "Edição e afinação vocal", "Mixagem", "Direção artística"],
+      },
+      es: {
+        role: "Arreglo vocal • Mezcla • Dirección artística",
+        highlight: "Medley a cappella",
+        description: "Novo Advir rinde homenaje a seis grupos de la música adventista al reunir sus canciones en un solo arreglo a cappella. Creé el arreglo vocal, dirigí las sesiones de grabación y mezclé la canción. Junto con Alfredo Torres, edité y afiné las voces cuidando la interpretación del grupo. Concebí el videoclip como un plano secuencia con cambios de vestuario dentro de la misma toma. Elegí el vestuario con Fernanda Reis y Alice Zukowski y aprobé las tomas durante el rodaje junto con Fernando Monteiro, responsable de la dirección visual.",
+        credits: ["Arreglo vocal", "Dirección de grabación vocal", "Edición y afinación vocal", "Mezcla", "Dirección artística"],
+      },
+    },
+  },
   {
           slug: "devoted",
           collection: "featured",

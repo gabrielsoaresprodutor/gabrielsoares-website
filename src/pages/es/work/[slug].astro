@@ -311,6 +311,9 @@ const localizeDescription = (
 };
 
 const localizeProject = (project: Project, language: SiteLanguage): Project => {
+  const translation = project.translations?.es;
+  if (translation) return { ...project, ...translation };
+
   const localizedHighlight = project.highlight
     ? localizeText(project.highlight, language)
     : undefined;

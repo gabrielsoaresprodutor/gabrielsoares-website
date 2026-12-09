@@ -4,6 +4,7 @@ interface Project {
   artist: string;
   title: string;
   highlight?: string;
+  preserveCover?: boolean;
   image: {
     src: string;
   };
@@ -34,7 +35,7 @@ const projectHref =
     : `/${currentLanguage}/work/${project.slug}`;
 ---
 
-<a class="card" href={projectHref}>
+<a class:list={["card", { "preserve-cover": project.preserveCover }]} href={projectHref}>
 
   <img
     src={project.image.src}
@@ -80,6 +81,10 @@ const projectHref =
   object-fit:cover;
   display:block;
   background:#0b0b0b;
+}
+
+.card.preserve-cover img{
+  object-fit:contain;
 }
 
 .info{

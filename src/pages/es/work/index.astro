@@ -138,6 +138,9 @@ const applyReplacements = (value: string, replacements: Replacement[]): string =
 };
 
 const localizeProject = (project: Project): Project => {
+  const translation = project.translations?.es;
+  if (translation) return { ...project, ...translation };
+
   const localizedHighlight = project.highlight
     ? applyReplacements(project.highlight, textReplacements)
     : undefined;

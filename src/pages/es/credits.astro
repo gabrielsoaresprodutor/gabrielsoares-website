@@ -86,6 +86,7 @@ const localizedProjects = projects.map((project) => ({
   highlight: localizeProjectText(project.highlight),
   description: localizeProjectText(project.description),
   credits: project.credits.map((credit) => localizeProjectText(credit)),
+  ...project.translations?.es,
 }));
 
 const creditsSchema = {
