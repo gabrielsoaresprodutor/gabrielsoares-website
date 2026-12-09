@@ -51,6 +51,7 @@ const languageOptions = {
 
 const text = {
   en: {
+    home: "Home",
     about: "About",
     work: "Work",
     courses: "Courses",
@@ -66,6 +67,7 @@ const text = {
   },
 
   pt: {
+    home: "Início",
     about: "Sobre",
     work: "Trabalhos",
     courses: "Cursos",
@@ -81,6 +83,7 @@ const text = {
   },
 
   es: {
+    home: "Inicio",
     about: "Sobre mí",
     work: "Trabajos",
     courses: "Cursos",
@@ -99,6 +102,7 @@ const text = {
 const t = text[currentLanguage];
 
 const homePath = getLocalizedPath(currentLanguage, "/");
+const isHomePage = currentPath === homePath || currentPath === `${homePath}/`;
 
 const aboutHref = getLocalizedPath(currentLanguage, "/about");
 const workHref = `${homePath}#work`;
@@ -118,6 +122,7 @@ const currentLanguageOption = languageOptions[currentLanguage];
   <div class="brand"></div>
 
   <nav>
+    <a href={homePath} aria-current={isHomePage ? "page" : undefined}>{t.home}</a>
     <a href={aboutHref}>{t.about}</a>
     <a href={workHref}>{t.work}</a>
     <button class="nav-link courses-button" type="button">{t.courses}</button>
@@ -178,6 +183,7 @@ const currentLanguageOption = languageOptions[currentLanguage];
     </div>
 
     <div class="mobile-menu-links">
+      <a href={homePath} aria-current={isHomePage ? "page" : undefined}>{t.home}</a>
       <a href={aboutHref}>{t.about}</a>
       <a href={workHref}>{t.work}</a>
       <button class="nav-link courses-button" type="button">{t.courses}</button>
@@ -718,6 +724,28 @@ nav a:hover,
   .mobile-menu-panel{
     display:none !important;
   }
+}
+
+@media(max-width:400px){
+  .navbar{
+    gap:6px;
+  }
+
+  nav{
+    padding-right:0;
+  }
+
+  nav a,
+  nav .nav-link{
+    font-size:.63rem;
+    letter-spacing:.04em;
+  }
+
+  .language-button{
+    padding-inline:7px;
+  }
+}
+
 @media(max-width:700px){
   .soon-modal{
     align-items:flex-start !important;
